@@ -22,6 +22,7 @@ public class TaskService {
         this.userRepository = userRepository;
     }
 
+    @Transactional(readOnly = true)
     public List<TaskResponse> listAll() {
         return taskRepository.findAllByOrderByStatusAscPositionAsc().stream()
                 .map(TaskResponse::from)
